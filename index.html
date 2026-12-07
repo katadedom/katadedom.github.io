@@ -193,6 +193,7 @@ dialog::backdrop{background:#0009}
 .dh{background:var(--ink);color:#fff;padding:20px 22px;position:relative}.dh h3{color:#fff;margin:6px 40px 0 0}.dh small{color:#ff8a82;font-weight:600}
 .db{padding:18px 22px 22px}.db h4{margin:16px 0 6px;font-size:15px;color:var(--red)}.db ul{margin:0;padding-left:18px}.db p{margin:0}
 .dm{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.dm span{font-size:13px;border:1px solid #ffffff55;border-radius:99px;padding:3px 10px}
+.lgl{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer}#lgb mark{background:#fff3a6;color:#121212;padding:0 3px}#lgb p{font-size:15px;line-height:1.55}
 .xc{position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:50%;border:0;background:#ffffff22;color:#fff;font-size:22px;cursor:pointer}
 </style>
 <section class="band"><div class="wrap">
@@ -216,6 +217,7 @@ dialog::backdrop{background:#0009}
     <div class="hl"><span>Masters et doctorants</span><b>jusqu'à −50 %</b><p>tarifs très réduits sur justificatif</p></div>
   </div>
 </div></section>
+<dialog id="lgd"><div class="dh"><small>KataDedom</small><h3 id="lgt"></h3><button class="xc" id="lgx" aria-label="Fermer">×</button></div><div class="db" id="lgb"></div></dialog>
 <dialog id="dlg"><div class="dh"><small id="dd"></small><h3 id="dt"></h3><div class="dm" id="dmeta"></div><button class="xc" id="dx" aria-label="Fermer">×</button></div><div class="db" id="dbody"></div></dialog>
 
 <style>
@@ -278,6 +280,7 @@ textarea{min-height:120px;resize:vertical}.row2{display:grid;grid-template-colum
       <label for="fmtc">Format souhaité<select id="fmtc"><option>Présentiel (chez nous)</option><option>En ligne</option><option>À définir</option></select></label>
     </div>
     <label for="msg">Votre message<textarea id="msg" placeholder="Public, dates souhaitées, données disponibles…"></textarea></label>
+    <p class="note">Vos informations servent uniquement à répondre à votre demande. <button type="button" class="lgl" data-lg="pc">En savoir plus</button></p>
     <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
     <button class="btn" type="submit" id="sb">Envoyer ma demande</button>
     <div id="ok" role="status"><b>Merci, votre demande est bien envoyée.</b> Nous vous répondons rapidement à l'adresse indiquée.</div>
@@ -298,7 +301,7 @@ footer{background:#121a1f;color:#cdd7dd;font-size:14px}footer a{color:#fff}
     <div><b>Infos pratiques</b><ul><li><a href="#formats">Formats d'intervention</a></li><li><a href="#formations">Catalogue</a></li><li><a href="#contact">Demande de devis</a></li></ul></div>
     <div><b>Contact</b>07 52 36 79 25<br>katadedom@gmail.com<br>Bordeaux et à distance</div>
   </div>
-  <div class="legal"><span>© 2026 KataDedom · Formations en analyse de données</span><span>Bordeaux · France · à distance</span></div>
+  <div class="legal"><span>© 2026 KataDedom · Formations en analyse de données</span><span><button class="lgl" data-lg="ml">Mentions légales</button> · <button class="lgl" data-lg="pc">Confidentialité</button></span></div>
 </div></footer>
 
 <script>
@@ -376,7 +379,18 @@ const openF=i=>{const f=ALL[i];if(!f)return;$('dd').textContent=f.dom+' · '+f.s
  $('dgo').addEventListener('click',()=>{dlg.close();const o=[...$('type').options].findIndex(x=>x.text.includes(f.t));$('type').selectedIndex=o>=0?o:3});
  try{dlg.showModal()}catch(_){dlg.setAttribute('open','')}};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b)openF(+b.dataset.i)});
-$('dx').addEventListener('click',()=>dlg.close());dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+$('dx').addEventListener('click',()=>dlg.close());
+const LG={ml:['Mentions légales',`<h4>Éditeur du site</h4><p>KataDedom, entrepreneur individuel (EI)<br>Téléphone : 07 52 36 79 25 · Courriel : katadedom@gmail.com</p>
+<h4>Directeur de la publication</h4><p>Le responsable de KataDedom, joignable à katadedom@gmail.com</p>
+<h4>Hébergeur</h4><p>GitHub, Inc. (service GitHub Pages)<br>88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis<br>https://pages.github.com</p>
+<h4>Propriété intellectuelle</h4><p>Les textes, le logo et la présentation de ce site appartiennent à KataDedom. Toute reproduction sans autorisation est interdite.</p>`],pc:['Politique de confidentialité',`<h4>Responsable du traitement</h4><p>KataDedom, entrepreneur individuel (EI) · katadedom@gmail.com</p>
+<h4>Données collectées</h4><p>Uniquement les informations que vous saisissez dans le formulaire de contact : nom et organisation, adresse e-mail, besoin, format souhaité, nombre de participants et message.</p>
+<h4>Finalité et base légale</h4><p>Répondre à votre demande et, le cas échéant, établir un devis ou une convention de formation. Base légale : mesures précontractuelles prises à votre demande (article 6.1.b du RGPD).</p>
+<h4>Destinataires</h4><p>Vos données sont destinées à KataDedom uniquement. Elles transitent par le service d'envoi de formulaires Web3Forms (Web3Creative, Inde), qui agit comme sous-traitant et transmet le message par e-mail. Elles ne sont ni vendues ni cédées.</p>
+<h4>Durée de conservation</h4><p>Trois ans à compter du dernier contact, sauf si une relation contractuelle s'ensuit.</p>
+<h4>Vos droits</h4><p>Vous pouvez accéder à vos données, les rectifier, les effacer, vous opposer à leur traitement, en limiter l'usage ou en demander la portabilité en écrivant à katadedom@gmail.com. Vous pouvez aussi introduire une réclamation auprès de la CNIL (www.cnil.fr).</p>
+<h4>Cookies et mesure d'audience</h4><p>Ce site ne dépose aucun cookie et n'utilise aucun outil de mesure d'audience. L'hébergeur (GitHub) et le service de polices de caractères (Google Fonts) peuvent recevoir votre adresse IP lors du chargement des pages.</p>`]};
+const lgd=$('lgd');document.querySelectorAll('.lgl').forEach(b=>b.addEventListener('click',()=>{const[t,h]=LG[b.dataset.lg];$('lgt').textContent=t;$('lgb').innerHTML=h;try{lgd.showModal()}catch(_){lgd.setAttribute('open','')}}));$('lgx').addEventListener('click',()=>lgd.close());lgd.addEventListener('click',e=>{if(e.target===lgd)lgd.close()});dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 const SE=[["Lycéens et étudiants","Apprendre avec l'IA de façon intelligente, sans se faire piéger."],["Enseignants-chercheurs","Renforcer la méthodologie de vos articles et répondre aux exigences des revues."],["Doctorants","Maîtriser les méthodes de votre thèse, de l'estimation à la publication."],["Étudiants de master","Réussir la partie empirique de votre mémoire de recherche."],["Professionnels","Gagner en efficacité avec Excel et l'IA générative au quotidien."]];
 $('sec').innerHTML=SE.map(s=>`<div><b>${esc(s[0])}</b><p>${esc(s[1])}</p></div>`).join('');
 const opts=[...ALL.map(f=>"Formation : "+f.t),"Workshop court (3 à 6 h)","Accompagnement personnalisé de mon projet de recherche","Autre"];
