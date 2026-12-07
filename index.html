@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Formations QCA, données de panel, SmartPLS, R et Stata pour chercheurs et doctorants · KataDedom</title>
+<meta name="description" content="Formations pratiques en méthodes quantitatives pour enseignants-chercheurs, doctorants et étudiants de master : QCA (fsQCA, R), données de panel, GMM, DID, SmartPLS, R, Stata, Python, Excel et IA générative. En présentiel à Bordeaux et partout en France, ou en ligne.">
+<meta name="keywords" content="formation QCA, formation fsQCA, formation QCA R, formation données de panel Stata, formation économétrie doctorant, formation SmartPLS, formation SmartPLS doctorant, formation PLS-SEM, formation lavaan, formation équations structurelles, formation Stata, formation R chercheurs, formation Python analyse de données, formation GMM, formation différence de différences, formation Heckman, formation Excel avancé, formation IA revue de littérature, formation IA chercheurs, formation AI Act, formation Bordeaux">
+<meta property="og:title" content="KataDedom · Formations en méthodes quantitatives pour la recherche">
+<meta property="og:description" content="QCA, données de panel, SmartPLS, R, Stata, Python, Excel et IA générative : des formations pratiques pour chercheurs, doctorants et professionnels.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: un organisme de formation sérieux, clair, orienté catalogue
+   IDEA: le catalogue d'un organisme de formation : domaines, stages, prestations, contact
+   PICTURE: un bandeau pleine largeur, scène de données (nuage de points, droite, ensembles) sur fond ardoise
+   COLOUR and TYPE: blanc, encre, ardoise #2e6f8e dominante, rouge #e3120b en accent ; Source Serif 4 + Inter
+   LAYOUT: barre utilitaire, menu par domaines, bandeau, ancres, catalogue, stages, secteurs, contact, pied de page riche */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10191e);--ink:light-dark(#121212,#eef2f4);--mut:light-dark(#4a5560,#a9b6bf);--red:light-dark(#e3120b,#ff5a4f);--sl:light-dark(#2e6f8e,#7fb6d1);--deep:light-dark(#1f4f66,#0c2530);--pan:light-dark(#e3ecf0,#18262e);--rule:light-dark(#d4dde2,#2a3a44)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;line-height:1.08;text-wrap:balance;margin:0 0 .4em}
+h2{font-size:clamp(28px,3.6vw,40px)}h3{font-size:20px}
+a{color:var(--sl)}.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border-radius:4px;background:var(--red);color:#fff;text-decoration:none;border:0;font:600 16px Inter,sans-serif;cursor:pointer;white-space:nowrap}
+.btn.ghost{background:transparent;color:inherit;border:1.5px solid currentColor}
+:focus-visible{outline:3px solid var(--sl);outline-offset:2px}html{scroll-padding-top:120px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-tel" viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><path fill="currentColor" d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm8 7.2L4.4 6.5h15.2zM4 8.3V18h16V8.3l-8 5z"/></symbol>
+  <symbol id="i-in" viewBox="0 0 24 24"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zm7 0h3.8v1.6h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.1c0-1.22-.02-2.78-1.7-2.78-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a7 7 0 0 1 7 7c0 5.25-7 13-7 13S5 14.25 5 9a7 7 0 0 1 7-7zm0 4.5A2.5 2.5 0 1 0 12 11.5 2.5 2.5 0 0 0 12 6.5z"/></symbol>
+  <symbol id="i-ok" viewBox="0 0 24 24"><path fill="currentColor" d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path fill="currentColor" d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5a1.5 1.5 0 0 0 0 3H20v-1.5h-1V22H6.5A3.5 3.5 0 0 1 3 18.5v-14zM6 6h11v2H6z"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path fill="currentColor" d="M3 3h2v16h16v2H3zm4 10h3v5H7zm5-5h3v10h-3zm5 3h3v7h-3z"/></symbol>
+  <symbol id="i-org" viewBox="0 0 24 24"><path fill="currentColor" d="M12 3 2 8v2h20V8zM4 12h3v7H4zm6.5 0h3v7h-3zM17 12h3v7h-3zM2 20h20v2H2z"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path fill="currentColor" d="M6 2h8l6 6v14H6zm7 1.5V9h5.5zM8 13h8v2H8zm0 4h8v2H8z"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path fill="currentColor" d="M18.3 5.7 12 12l6.3 6.3-1.4 1.4L10.6 13.4 4.3 19.7l-1.4-1.4L9.2 12 2.9 5.7l1.4-1.4 6.3 6.3 6.3-6.3z"/></symbol>
+</svg>
+
+<style>
+.ic{width:18px;height:18px;flex:none}
+.util{background:var(--deep);color:#e8f0f4;font-size:14px}
+.util .wrap{display:flex;gap:6px 20px;flex-wrap:wrap;align-items:center;padding:6px max(5vw,16px)}
+.util a,.util span{display:inline-flex;align-items:center;gap:7px;color:#fff;text-decoration:none;min-height:32px}.util a:hover{color:#ffd0cc}
+.util .sp{margin-left:auto}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule);box-shadow:0 2px 10px #0000000d}
+.hd{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:10px max(5vw,16px);max-width:1240px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);margin-right:auto}
+.mark{width:38px;height:38px}
+.logo b{font:700 24px "Source Serif 4",serif}
+.lg{color:var(--ink)}.logo .lg span{display:inline-block;color:inherit;font-size:inherit;animation:hop 4.5s cubic-bezier(.3,.7,.4,1) infinite;animation-delay:var(--d)}.logo .lg .r{color:var(--red)}
+@keyframes hop{0%,22%,100%{transform:translateY(0) scale(1)}7%{transform:translateY(-11px) scale(1)}12%{transform:translateY(0) scale(1.12,.88)}16%{transform:translateY(-3px) scale(1)}19%{transform:translateY(0)}}.logo span{display:block;font-size:13px;color:var(--mut)}
+nav{display:flex;gap:2px;flex-wrap:wrap;align-items:center}nav>a,.dd>button{color:var(--ink);text-decoration:none;padding:10px;font:500 15px Inter,sans-serif;background:none;border:0;cursor:pointer;min-height:44px;border-bottom:2px solid transparent}
+nav>a:hover,.dd>button:hover{color:var(--red);border-bottom-color:var(--red)}
+.dd{position:relative}.menu{display:none;position:absolute;top:100%;left:0;background:var(--bg);border:1px solid var(--rule);border-top:3px solid var(--red);box-shadow:0 10px 30px #0002;min-width:300px;padding:8px 0;z-index:6}
+.dd:hover .menu,.dd:focus-within .menu{display:block}.menu a{display:block;padding:9px 16px;color:var(--ink);text-decoration:none;font-size:15px}.menu a:hover{background:var(--pan);color:var(--red)}
+.hcall{display:inline-flex;align-items:center;gap:8px;color:var(--ink);text-decoration:none;font-weight:600;min-height:44px}.hcall span{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--pan);color:var(--sl)}
+.hcall small{display:block;font-weight:400;color:var(--mut);font-size:12px;line-height:1}
+@media(max-width:1060px){.hcall{display:none}}
+@media(max-width:820px){header{position:static}.hd>.btn{display:none}.hd{padding-block:6px}nav{order:3;width:100%;overflow-x:auto;flex-wrap:nowrap}nav>*{flex:none}.menu{position:fixed;left:16px;right:16px}.util .hide{display:none}}
+</style>
+<div class="util"><div class="wrap">
+  <span class="hide"><svg class="ic"><use href="#i-pin"/></svg>Bordeaux · interventions dans toute la France et à distance</span>
+  <a class="sp" href="tel:+33752367925" aria-label="Appeler le 07 52 36 79 25"><svg class="ic"><use href="#i-tel"/></svg>07 52 36 79 25</a>
+  <a href="mailto:katadedom@gmail.com" aria-label="Écrire à katadedom@gmail.com"><svg class="ic"><use href="#i-mail"/></svg>katadedom@gmail.com</a>
+</div></div>
+<header><div class="hd">
+  <a class="logo" href="#top"><svg class="mark" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="7" fill="#121212"/><circle cx="9" cy="24" r="2.6" fill="#fff"/><circle cx="15" cy="19" r="2.6" fill="#fff"/><circle cx="21" cy="16" r="2.6" fill="#fff"/><circle cx="26" cy="9" r="2.6" fill="#fff"/><path d="M6 27 L28 7" stroke="#e3120b" stroke-width="2.6" stroke-linecap="round"/></svg><div><b class="lg" aria-label="KataDedom"><span style="--d:0.00s">K</span><span style="--d:0.08s">a</span><span style="--d:0.16s">t</span><span style="--d:0.24s">a</span><span style="--d:0.52s" class=r>D</span><span style="--d:0.60s" class=r>e</span><span style="--d:0.68s" class=r>d</span><span style="--d:0.76s" class=r>o</span><span style="--d:0.84s" class=r>m</span></b><span>Comprendre les données</span></div></a>
+  <nav>
+    <div class="dd"><button aria-haspopup="true">Formations ▾</button><div class="menu" id="menu"></div></div>
+    <a href="#formats">Formats</a><a href="#secteurs">Public</a><a href="#contact">Contact</a>
+  </nav>
+  <a class="hcall" href="tel:+33752367925"><span><svg class="ic"><use href="#i-tel"/></svg></span><div><small>Une question ?</small>07 52 36 79 25</div></a>
+  <a class="btn" href="#contact">Demander un devis</a>
+</div></header>
+
+<style>
+.hero{background:linear-gradient(115deg,var(--deep) 0%,var(--deep) 55%,#24607c 100%);color:#fff;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center;min-height:470px}
+.kick{display:inline-flex;align-items:center;gap:8px;background:#ffffff1a;border:1px solid #ffffff33;border-radius:99px;padding:5px 12px;font-size:14px;margin-bottom:16px}
+.kick i{width:8px;height:8px;border-radius:50%;background:#ff5a4f;box-shadow:0 0 0 4px #ff5a4f40}
+.hero h1{font-size:clamp(34px,4.8vw,54px);color:#fff}.hero p{font-size:18px;color:#d6e4eb;max-width:56ch;margin:0}
+.ticks{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:8px}.ticks li{display:flex;gap:10px;align-items:center}.ticks svg{color:#7fdca3}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}.hero .ghost{color:#fff}
+.hero .btn{box-shadow:0 6px 18px #0004;transition:transform .15s}.hero .btn:hover{transform:translateY(-2px)}
+.fig{position:relative;min-height:390px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.qc{position:absolute;right:6px;bottom:6px;background:#fff;color:#121212;border-radius:8px;padding:12px 14px;box-shadow:0 12px 30px #0005;display:grid;gap:6px;font-size:14px;min-width:230px}
+.qc b{font-size:13px;color:#4a5560;font-weight:600}.qc a{display:flex;align-items:center;gap:8px;color:#1f4f66;text-decoration:none;font-weight:600;min-height:32px}.qc a:hover{color:#e3120b}
+.anch{border-bottom:1px solid var(--rule)}.anch .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.anch a{display:flex;gap:12px;align-items:center;padding:18px 16px;text-decoration:none;color:var(--ink);border-right:1px solid var(--rule);font-weight:600;transition:background .15s}.anch a:last-child{border-right:0}
+.anch a>svg{width:36px;height:36px;padding:7px;border-radius:50%;background:var(--pan);color:var(--sl);flex:none}
+.anch a span{display:block;font-weight:400;font-size:14px;color:var(--mut)}.anch a:hover{background:var(--pan)}.anch a:hover>svg{background:var(--red);color:#fff}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.fig{min-height:300px}.anch .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.anch a:nth-child(2){border-right:0}.anch a{border-bottom:1px solid var(--rule)}}
+@media(max-width:480px){.anch .wrap{grid-template-columns:minmax(0,1fr)}.anch a{border-right:0}.qc{position:static;margin-top:10px}}
+</style>
+<section class="hero" id="top"><div class="wrap band">
+  <div>
+    <div class="kick"><i></i>Organisme de formation en analyse de données</div>
+    <h1>Maîtrisez les méthodes quantitatives de vos recherches</h1>
+    <p>Des formations pratiques en analyse quantitative pour les enseignants-chercheurs, les doctorants et les étudiants de master, avec R, Stata, Python et SmartPLS. Et pour les professionnels : Excel et IA générative.</p>
+    <ul class="ticks">
+      <li><svg class="ic"><use href="#i-ok"/></svg>Économétrie, équations structurelles, QCA, Excel et IA</li>
+      <li><svg class="ic"><use href="#i-ok"/></svg>Des méthodes éprouvées dans des revues internationales</li>
+      <li><svg class="ic"><use href="#i-ok"/></svg>Workshops de 3 h, formations intensives ou suivi personnalisé</li>
+    </ul>
+    <div class="cta"><a class="btn" href="#contact">Demander un devis</a><a class="btn ghost" href="#formations">Voir le catalogue</a></div>
+  </div>
+  <div class="fig" aria-label="Illustration : nuage de points, droite de régression et ensembles"><svg id="pic" role="img"></svg>
+    <div class="qc"><b>Contact direct</b><a href="tel:+33752367925"><svg class="ic"><use href="#i-tel"/></svg>07 52 36 79 25</a><a href="mailto:katadedom@gmail.com"><svg class="ic"><use href="#i-mail"/></svg>katadedom@gmail.com</a></div>
+  </div>
+</div></section>
+<div class="anch"><div class="wrap">
+  <a href="#formations"><svg><use href="#i-book"/></svg><div>Formation<span>Catalogue par domaine</span></div></a>
+  <a href="#formats"><svg><use href="#i-chart"/></svg><div>Formats<span>Workshops, intensifs, suivi</span></div></a>
+  <a href="#secteurs"><svg><use href="#i-org"/></svg><div>Public<span>Chercheurs, doctorants, masters</span></div></a>
+  <a href="#contact"><svg><use href="#i-doc"/></svg><div>Devis<span>Réponse rapide et personnalisée</span></div></a>
+</div></div>
+
+<style>
+.fab{position:fixed;right:18px;bottom:18px;z-index:20;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.fab .opts{display:none;flex-direction:column;gap:8px;align-items:flex-end}.fab.on .opts{display:flex}
+.fab .opts a,.fab .opts button{display:flex;align-items:center;gap:10px;background:var(--bg);color:var(--ink);border:1px solid var(--rule);border-radius:99px;padding:8px 16px 8px 10px;text-decoration:none;font:600 15px Inter,sans-serif;box-shadow:0 6px 18px #0003;min-height:44px;cursor:pointer}
+.fab .opts span{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--sl);color:#fff}
+.fab>button{width:58px;height:58px;border-radius:50%;border:0;background:var(--red);color:#fff;box-shadow:0 8px 22px #e3120b66;cursor:pointer;display:grid;place-items:center}
+.fab>button svg{width:26px;height:26px}
+@media(max-width:600px){.fab{right:12px;bottom:12px}.fab>button{width:50px;height:50px}}
+.fab .pulse{position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 0 #e3120b66;animation:pl 2.4s infinite}
+@keyframes pl{70%{box-shadow:0 0 0 16px #e3120b00}100%{box-shadow:0 0 0 0 #e3120b00}}
+</style>
+<div class="fab" id="fab">
+  <div class="opts">
+    <a href="tel:+33752367925"><span><svg class="ic"><use href="#i-tel"/></svg></span>07 52 36 79 25</a>
+    <a href="mailto:katadedom@gmail.com"><span><svg class="ic"><use href="#i-mail"/></svg></span>katadedom@gmail.com</a>
+    <button type="button" id="cpm"><span><svg class="ic"><use href="#i-doc"/></svg></span>Copier l'adresse e-mail</button>
+    <a href="#contact"><span><svg class="ic"><use href="#i-chart"/></svg></span>Demander un devis</a>
+  </div>
+  <button type="button" id="fabb" aria-expanded="false" aria-label="Nous contacter" style="position:relative"><i class="pulse"></i><svg id="fabi"><use href="#i-mail"/></svg></button>
+</div>
+
+<style>
+.alt{background:var(--pan)}.intro{max-width:72ch;color:var(--mut);margin-bottom:26px}
+.cathead{display:flex;gap:16px;flex-wrap:wrap;align-items:end;justify-content:space-between;margin-bottom:22px}
+.cathead .intro{margin:0}
+.doms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.dom{background:var(--bg);border-top:4px solid var(--ink);padding:20px 20px 14px;border-radius:0 0 6px 6px;box-shadow:0 2px 10px #0000000a}
+.dom h3{display:flex;gap:10px;align-items:center;margin-bottom:10px}.dom h3 i{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--red);color:#fff;font:700 14px Inter,sans-serif;font-style:normal;flex:none}
+.lgc{font-size:14px;color:var(--mut);margin:-6px 0 4px 42px}
+.sub{font-size:13px;font-weight:700;color:var(--red);margin:12px 0 2px}
+.dom button.fm{display:flex;width:100%;justify-content:space-between;gap:10px;text-align:left;background:none;border:0;border-top:1px solid var(--rule);padding:9px 0;font:15px Inter,sans-serif;color:var(--ink);cursor:pointer;min-height:40px}
+.dom button.fm:hover{color:var(--red)}.dom button.fm em{font-style:normal}.nw{display:inline-block;background:var(--red);color:#fff;font:600 11px Inter,sans-serif;border-radius:3px;padding:1px 6px;margin-left:4px;vertical-align:2px}.dom button.fm span{color:var(--mut);white-space:nowrap;font-size:14px}
+@media(max-width:920px){.doms{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}@media(max-width:600px){.doms{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band alt" id="formations"><div class="wrap">
+  <div class="cathead">
+    <div><h2>Formations</h2><p class="intro">Maîtriser les techniques d'analyse quantitative avancées et les logiciels utilisés dans la recherche académique (R, Stata, Python, SmartPLS), pour renforcer la qualité méthodologique de vos travaux et de vos publications. Chaque formation combine théorie, cas pratiques et exercices sur données réelles, avec supports de cours fournis. Cliquez sur une formation pour voir son programme.</p></div>
+    <a class="btn ghost" href="#contact">Demander un programme détaillé</a>
+  </div>
+  <div class="kw" id="kw"></div>
+  <div class="doms" id="doms"></div>
+</div></section>
+
+<style>
+.feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.fc{border:1px solid var(--rule);border-radius:8px;padding:22px;display:flex;flex-direction:column;gap:8px;background:var(--bg);transition:box-shadow .15s,transform .15s}
+.fc:hover{box-shadow:0 10px 26px #0000001a;transform:translateY(-3px)}
+.tag{align-self:flex-start;background:var(--red);color:#fff;font-size:13px;font-weight:600;border-radius:3px;padding:2px 8px}
+.fc h3{margin:4px 0 0}.fc p{margin:0;color:var(--mut);font-size:15px;flex:1}
+.fc button{align-self:flex-start;background:none;border:0;color:var(--red);font:600 15px Inter,sans-serif;cursor:pointer;padding:6px 0;min-height:40px}
+@media(max-width:860px){.feat{grid-template-columns:minmax(0,1fr)}}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-top:46px}
+table{width:100%;border-collapse:collapse;margin-top:14px;font-size:15px}th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--rule);vertical-align:middle}th{font-size:13px;color:var(--mut);font-weight:600;background:var(--pan)}
+td button{background:none;border:0;padding:0;font:600 15px Inter,sans-serif;color:var(--ink);cursor:pointer;text-align:left}td button:hover{color:var(--red)}
+.pill{display:inline-block;border-radius:99px;padding:2px 10px;font-size:13px;background:var(--pan);white-space:nowrap}
+.note{font-size:14px;color:var(--mut);margin-top:10px}
+.fmts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:14px}.fmts div{border-top:3px solid var(--red);padding-top:12px}.fmts b{display:block;font:700 19px "Source Serif 4",serif}.fmts span{display:block;color:var(--red);font-weight:600;font-size:14px;margin:2px 0 6px}.fmts p{margin:0;color:var(--mut);font-size:15px}@media(max-width:760px){.fmts{grid-template-columns:minmax(0,1fr)}}
+.eng{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:30px}.eng div{background:var(--pan);border-radius:6px;padding:16px 18px}.eng b{display:block;font-size:16px;margin-bottom:4px}.eng p{margin:0;color:var(--mut);font-size:14px}
+.prix{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:18px}.prix div{border:1px solid var(--rule);border-radius:6px;padding:16px 18px}.prix span{display:block;font-size:13px;font-weight:600;color:var(--mut);text-transform:uppercase;letter-spacing:.05em}.prix b{display:block;font:700 26px "Source Serif 4",serif;margin:4px 0 2px}.prix p{margin:0;color:var(--mut);font-size:14px}.prix .hl{border:2px solid var(--red)}.prix .hl b{color:var(--red)}
+@media(max-width:900px){.eng{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}@media(max-width:620px){.eng,.prix{grid-template-columns:minmax(0,1fr)}}
+.kw{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px;align-items:center}.kw small{font-size:13px;font-weight:600;color:var(--mut);margin-right:4px}.kw button{background:var(--bg);border:1px solid var(--rule);border-radius:99px;padding:5px 12px;font:500 14px Inter,sans-serif;color:var(--ink);cursor:pointer;min-height:34px}.kw button:hover{border-color:var(--red);color:var(--red)}
+.tarif{background:var(--pan);border-radius:6px;padding:12px 14px}.tarif b{font-size:17px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+dialog{border:0;border-radius:10px;padding:0;max-width:640px;width:calc(100% - 32px);background:var(--bg);color:var(--ink);box-shadow:0 20px 60px #0006}
+dialog::backdrop{background:#0009}
+.dh{background:var(--ink);color:#fff;padding:20px 22px;position:relative}.dh h3{color:#fff;margin:6px 40px 0 0}.dh small{color:#ff8a82;font-weight:600}
+.db{padding:18px 22px 22px}.db h4{margin:16px 0 6px;font-size:15px;color:var(--red)}.db ul{margin:0;padding-left:18px}.db p{margin:0}
+.dm{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.dm span{font-size:13px;border:1px solid #ffffff55;border-radius:99px;padding:3px 10px}
+.xc{position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:50%;border:0;background:#ffffff22;color:#fff;font-size:22px;cursor:pointer}
+</style>
+<section class="band"><div class="wrap">
+  <h2>Formations à la une</h2>
+  <div class="feat" id="feat"></div>
+  <h3 style="margin-top:44px" id="formats">Formats d'intervention</h3>
+  <div class="fmts">
+    <div><b>Workshops courts</b><span>3 à 6 heures</span><p>Une demi-journée ou une journée complète sur une méthode précise.</p></div>
+    <div><b>Formations intensives</b><span>2 à 5 jours</span><p>Un parcours complet, adapté à vos besoins, de la théorie à la publication.</p></div>
+    <div><b>Accompagnement personnalisé</b><span>Sur mesure</span><p>Un suivi individuel pour un projet de recherche, une thèse ou un mémoire.</p></div>
+  </div>
+  <div class="eng">
+    <div><b>Présentiel de préférence</b><p>À Bordeaux ou dans vos locaux, partout en France. En ligne si vous préférez.</p></div>
+    <div><b>Supports partagés</b><p>Diapositives, scripts et jeux de données remis à chaque participant.</p></div>
+    <div><b>Compréhension garantie</b><p>On reprend chaque notion jusqu'à ce qu'elle soit claire pour tout le monde.</p></div>
+    <div><b>Financement simple</b><p>Votre laboratoire, école doctorale ou entreprise peut payer : devis, convention de formation et facture fournis.</p></div>
+  </div>
+  <div class="prix">
+    <div><span>Tarif inter</span><b>dès 450 € HT</b><p>par jour et par participant</p></div>
+    <div><span>Intra, pour votre équipe</span><b>sur devis</b><p>tarif dégressif selon le nombre de participants</p></div>
+    <div class="hl"><span>Masters et doctorants</span><b>jusqu'à −50 %</b><p>tarifs très réduits sur justificatif</p></div>
+  </div>
+</div></section>
+<dialog id="dlg"><div class="dh"><small id="dd"></small><h3 id="dt"></h3><div class="dm" id="dmeta"></div><button class="xc" id="dx" aria-label="Fermer">×</button></div><div class="db" id="dbody"></div></dialog>
+
+<style>
+.trainer{background:var(--ink);color:#e9eef1}.trainer .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(24px,4vw,56px);align-items:center}
+.trainer h2{color:#fff}.trainer p{color:#c9d3d9;margin:0}.trainer .nm{color:#fff;font-weight:700}
+.trainer .lk{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.trainer .lk a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:1px solid #ffffff55;border-radius:4px;color:#fff;text-decoration:none;font-weight:600;font-size:15px}.trainer .lk a:hover{background:#ffffff1a;border-color:#fff}
+.trainer .ins{margin-top:18px;font:600 16px Inter,sans-serif;color:#fff}.trainer .ins span{display:block;font-size:13px;font-weight:600;color:#ff8a82;text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}
+.tk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 26px}.tk div{border-left:3px solid var(--red);padding-left:14px}.tk b{display:block;font:700 clamp(24px,3vw,32px) "Source Serif 4",serif;color:#fff}.tk span{font-size:15px;color:#c9d3d9}
+@media(max-width:800px){.trainer .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band trainer" id="formateur"><div class="wrap">
+  <div><h2>Un formateur qui pratique ce qu'il enseigne</h2><p>Les formations sont conçues et animées par un docteur en sciences de gestion (finance), économètre-statisticien de formation et enseignant-chercheur en école de commerce. Il utilise au quotidien, dans ses propres recherches, les méthodes qu'il enseigne.</p></div>
+  <div class="tk">
+    <div><b>20+</b><span>articles publiés dans des revues internationales</span></div>
+    <div><b>10 ans</b><span>d'enseignement, en français et en anglais</span></div>
+    <div><b>4</b><span>prix du meilleur article en conférence internationale</span></div>
+    <div><b>Terrain</b><span>missions d'économétrie pour un programme des Nations unies</span></div>
+  </div>
+</div></section>
+
+<style>
+.sec{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:22px}
+.sec div{border-left:4px solid var(--red);padding:4px 0 4px 16px}.sec b{display:block;font:700 19px "Source Serif 4",serif}.sec p{margin:4px 0 0;color:var(--mut);font-size:15px}
+@media(max-width:900px){.sec{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}@media(max-width:560px){.sec{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="secteurs"><div class="wrap">
+  <h2>À qui s'adressent nos formations</h2>
+  <div class="sec" id="sec"></div>
+</div></section>
+
+<style>
+.ct{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px)}
+.ct dl{margin:0}.ct dt{font-size:13px;color:var(--mut);margin-top:14px}.ct dd{margin:2px 0 0;font-size:18px;font-weight:500}
+form{display:grid;gap:14px}label{font-size:14px;font-weight:600;display:grid;gap:6px}
+input,select,textarea{font:16px Inter,sans-serif;padding:11px 12px;border:1.5px solid var(--rule);border-radius:4px;background:var(--bg);color:var(--ink);width:100%}
+textarea{min-height:120px;resize:vertical}.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+#out{display:none;border:1.5px solid var(--sl);border-radius:6px;padding:16px}#out pre{white-space:pre-wrap;font:14px/1.5 Inter,sans-serif;margin:8px 0 12px}
+@media(max-width:800px){.ct,.row2{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="contact"><div class="wrap ct">
+  <div>
+    <h2>Demande de devis ou d'inscription</h2>
+    <p class="intro">Décrivez votre besoin : vous recevez une proposition et un devis sous 48 heures ouvrées.</p>
+    <dl>
+      <dt>Courriel</dt><dd><a href="mailto:katadedom@gmail.com">katadedom@gmail.com</a></dd>
+      <dt>Téléphone</dt><dd><a href="tel:+33752367925">07 52 36 79 25</a></dd>
+      <dt>Zone d'intervention</dt><dd>Bordeaux, toute la France et à distance</dd>
+    </dl>
+  </div>
+  <form id="f" novalidate>
+    <div class="row2">
+      <label for="nom">Nom et organisation<input id="nom" required autocomplete="name"></label>
+      <label for="mail">Courriel<input id="mail" type="email" required autocomplete="email"></label>
+    </div>
+    <label for="type">Votre besoin<select id="type"></select></label>
+    <label for="autre" id="autreL" hidden>Précisez votre besoin<input id="autre" name="autre" placeholder="Décrivez la formation ou l'aide souhaitée"></label>
+    <div class="row2">
+      <label for="nb">Nombre de participants<input id="nb" inputmode="numeric" placeholder="ex. 8"></label>
+      <label for="fmtc">Format souhaité<select id="fmtc"><option>Présentiel (chez nous)</option><option>En ligne</option><option>À définir</option></select></label>
+    </div>
+    <label for="msg">Votre message<textarea id="msg" placeholder="Public, dates souhaitées, données disponibles…"></textarea></label>
+    <button class="btn" type="submit">Préparer ma demande</button>
+    <div id="out" role="status"><b>Votre demande est prête.</b> Copiez-la et envoyez-la à katadedom@gmail.com.<pre id="txt"></pre><button class="btn" type="button" id="copy">Copier le texte</button> <a class="btn ghost" id="mt" href="#">Ouvrir ma messagerie</a></div>
+  </form>
+</div></section>
+
+<style>
+footer{background:#121a1f;color:#cdd7dd;font-size:14px}footer a{color:#fff}
+.ft{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}.ft b{display:block;color:#fff;margin-bottom:8px;font-size:15px}.ft ul{list-style:none;padding:0;margin:0}.ft li{margin:4px 0}
+.legal{border-top:1px solid #2c3a42;margin-top:26px;padding-top:16px;display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
+@media(max-width:820px){.ft{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}@media(max-width:520px){.ft{grid-template-columns:minmax(0,1fr)}}
+</style>
+<footer class="band"><div class="wrap">
+  <div class="ft">
+    <div><b style="font:700 22px 'Source Serif 4',serif">KataDedom</b>Du grec <i>katanóisi dedoménon</i>, « la compréhension des données ». Organisme de formation en analyse de données.</div>
+    <div><b>Formations</b><ul id="fl"></ul></div>
+    <div><b>Infos pratiques</b><ul><li><a href="#formats">Formats d'intervention</a></li><li><a href="#formations">Catalogue</a></li><li><a href="#contact">Demande de devis</a></li></ul></div>
+    <div><b>Contact</b>07 52 36 79 25<br>katadedom@gmail.com<br>Bordeaux et à distance</div>
+  </div>
+  <div class="legal"><span>© 2026 KataDedom · Formations en analyse de données</span><span>Bordeaux · France · à distance</span></div>
+</div></footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const P=(o,pub,pre,prog)=>({o,pub,pre,prog});
+const DOM=[
+ {id:"eco",n:"Économie et finance",lg:"R, Stata et Python",subs:[
+  ["Fondamentaux de l'économétrie",[
+   ["Préparer, fusionner et décrire ses données","1 j",P("Construire une base propre et fiable, prête pour l'analyse économétrique.","Doctorants, étudiants de master, enseignants-chercheurs","Aucun",["Créer, recoder et étiqueter des variables","Fusionner et empiler des bases de données","Statistiques descriptives et tableaux croisés","Corrélations et premiers graphiques","Scripts reproductibles (do-file, script R ou Python)"])],
+   ["Régression MCO et tests de diagnostic","1 j",P("Estimer un modèle par les moindres carrés et vérifier qu'il tient la route.","Doctorants, étudiants de master","Statistique descriptive",["Moindres carrés ordinaires : estimation et interprétation","Normalité des résidus et test de Ramsey RESET","Hétéroscédasticité : Breusch-Pagan, White, erreurs robustes","Stabilité : test de Chow","Tests sur les coefficients et export des tableaux"])],
+   ["Séries temporelles : stationnarité et autocorrélation","1 j",P("Vérifier la stationnarité et l'autocorrélation avant d'estimer un modèle dans le temps.","Doctorants, enseignants-chercheurs","Régression MCO",["Séries temporelles et pièges de la régression fallacieuse","Tests de racine unitaire : Dickey-Fuller augmenté, Phillips-Perron","Stationnarité en panel : Levin-Lin-Chu, Im-Pesaran-Shin","Autocorrélation des erreurs : Durbin-Watson, Breusch-Godfrey, Wooldridge"])]]],
+  ["Données de panel et causalité",[
+   ["Analyse des données de panel","1 à 2 j",P("Estimer, tester et interpréter des modèles sur données d'entreprises, de pays ou d'individus suivis dans le temps.","Enseignants-chercheurs, doctorants, étudiants de master","Régression linéaire",["Structure d'un panel : construire, nettoyer, décrire","Modèles poolés, à effets fixes et à effets aléatoires","Tests de spécification : Fisher, Breusch-Pagan, Hausman","Hétéroscédasticité, autocorrélation, erreurs clusterisées","Estimateur de Hausman-Taylor","Mise en œuvre dans R, Stata ou Python, tableaux prêts à publier"])],
+   ["Gestion de l'endogénéité : IV, 2SLS, GMM système","1 à 2 j",P("Identifier et traiter l'endogénéité pour défendre une relation causale.","Enseignants-chercheurs, doctorants","Données de panel",["Sources d'endogénéité et test de Durbin-Wu-Hausman","Variables instrumentales et doubles moindres carrés (2SLS)","Panels dynamiques : GMM en différence et GMM système","Tests de validité : Sargan-Hansen, AR(1)/AR(2), instruments faibles","Rédiger la partie méthode face aux relecteurs"])],
+   ["Différence de différences (DID) et évaluation d'impact","1 j",P("Mesurer l'effet d'une politique, d'une réforme ou d'un événement.","Enseignants-chercheurs, doctorants, étudiants de master","Régression linéaire",["Logique contrefactuelle et hypothèse de tendances parallèles","DID classique et DID à effets fixes","Études d'événements et adoption échelonnée","Tests placebo et robustesse","Application complète dans R et Stata"])]]],
+  ["Modèles de choix et de sélection",[
+   ["Modèles de choix discrets : logit, probit, tobit","1 j",P("Modéliser une décision ou une variable bornée et interpréter correctement les effets.","Enseignants-chercheurs, doctorants, étudiants de master","Régression linéaire",["Variables dépendantes binaires : logit et probit","Effets marginaux et probabilités prédites","Variables censurées : modèle tobit","Qualité d'ajustement et présentation des résultats"])],
+   ["Modèle de sélection de Heckman","½ à 1 j",P("Corriger le biais de sélection quand l'échantillon n'est pas aléatoire.","Enseignants-chercheurs, doctorants","Probit et régression linéaire",["Comprendre le biais de sélection","Procédure en deux étapes et ratio de Mills inverse","Choisir une variable d'exclusion crédible","Estimation, interprétation et limites"])]]]]},
+ {id:"mgt",n:"Management et marketing",lg:"R, Stata, Python et SmartPLS",subs:[
+  ["Modèles avancés",[
+   ["Équations structurelles (SEM) avec SmartPLS ou lavaan","1 à 2 j",P("Tester un modèle de relations entre variables latentes, de la mesure aux hypothèses.","Enseignants-chercheurs, doctorants, étudiants de master","Statistique de base",["Variables latentes et modèle de mesure","Fiabilité et validité : alpha, rho, AVE, HTMT","Modèle structurel : coefficients, R², bootstrapping","Médiation et modération","SmartPLS (PLS-SEM) et lavaan sous R (CB-SEM)"])],
+   ["Analyse qualitative comparative (QCA) avec fsQCA, R ou Stata","1 à 2 j",P("Identifier les combinaisons de conditions qui mènent à un résultat.","Enseignants-chercheurs, doctorants, étudiants de master","Aucun",["Causalité complexe et logique des ensembles","Calibration crisp et fuzzy","Analyse de nécessité et de suffisance","Table de vérité et minimisation logique","Interpréter, représenter et publier les résultats"])]]],
+  ["Analyses statistiques fondamentales",[
+   ["Régressions linéaires et logistiques multivariées","1 j",P("Construire, tester et interpréter un modèle de régression.","Doctorants, étudiants de master","Statistique descriptive",["Régression linéaire multiple : estimation et hypothèses","Variables qualitatives et interactions","Régression logistique : odds ratios et effets marginaux","Diagnostics et présentation des résultats"])],
+   ["Tests de comparaison de moyennes : t-test, ANOVA, post-hoc","½ j",P("Choisir et appliquer le bon test pour comparer des groupes.","Étudiants de master, doctorants","Aucun",["Test t pour échantillons indépendants et appariés","ANOVA à un et deux facteurs","Tests post-hoc : Tukey, Bonferroni","Alternatives non paramétriques"])],
+   ["Analyse factorielle et fiabilité des échelles","½ à 1 j",P("Valider un questionnaire et construire des scores fiables.","Doctorants, étudiants de master","Aucun",["Analyse factorielle exploratoire (AFE)","Analyse factorielle confirmatoire (AFC)","Alpha de Cronbach et fiabilité composite","Validité convergente et discriminante"])]]]]},
+ {id:"log",n:"Logiciels statistiques",lg:"R, Stata et Python",subs:[
+  ["R",[
+   ["R et RStudio : prise en main pour l'analyse de données","2 j",P("Devenir autonome pour importer, manipuler, analyser et représenter ses données avec R.","Enseignants-chercheurs, doctorants, étudiants de master","Aucun",["Environnement RStudio, projets et packages","Importer et manipuler des données avec le tidyverse (dplyr, tidyr)","Statistiques descriptives et tests usuels","Graphiques avec ggplot2","Scripts reproductibles et rapports automatisés"])],
+   ["R avancé pour la recherche : modèles et tableaux prêts à publier","1 à 2 j",P("Produire avec R des analyses et des tableaux de résultats aux normes des revues.","Enseignants-chercheurs, doctorants","R : prise en main",["Régressions et modèles à effets fixes (fixest)","Tableaux de résultats automatisés (modelsummary, stargazer)","Graphiques de publication","Reproductibilité avec Quarto"])]]],
+  ["Python",[
+   ["Python pour l'analyse de données","2 j",P("Devenir autonome pour importer, nettoyer, analyser et représenter des données avec Python.","Enseignants-chercheurs, doctorants, étudiants de master, analystes","Aucune programmation",["Jupyter, bases du langage, import et nettoyage avec pandas","Statistiques, tableaux croisés et graphiques","Régressions, panels et tests avec statsmodels et linearmodels","Cas fil rouge sur données réelles"])]]],
+  ["Stata",[
+   ["Stata : prise en main pour la recherche appliquée","2 j",P("Mener une analyse complète et reproductible avec Stata.","Enseignants-chercheurs, doctorants, étudiants de master","Aucun",["Interface, do-files et gestion des données","Fusionner, reformater (reshape) et nettoyer des bases","Statistiques descriptives, tests et régressions","Exporter des tableaux de résultats (esttab, outreg2)","Bonnes pratiques de reproductibilité"])],
+   ["Stata avancé : panels, programmation et automatisation","1 à 2 j",P("Gagner en efficacité avec Stata sur des données de panel et des analyses répétées.","Enseignants-chercheurs, doctorants","Stata : prise en main",["Déclarer et explorer un panel (xtset, xtsum)","Boucles, macros et programmes","Automatiser des séries de régressions","Graphiques et tableaux personnalisés"])]]]]},
+ {id:"xl",n:"Excel",lg:"Microsoft Excel",subs:[
+  ["Du simple à l'avancé",[
+   ["Excel : les essentiels","1 j",P("Être à l'aise avec Excel pour organiser, calculer et présenter ses données.","Tout professionnel, étudiants","Aucun",["Saisir et mettre en forme un tableau","Formules et fonctions courantes : SOMME, MOYENNE, SI","Trier, filtrer, mettre en forme conditionnelle","Graphiques simples et impression"])],
+   ["Excel avancé pour l'analyse de données","1 à 2 j",P("Exploiter pleinement Excel pour analyser des données et automatiser ses tableaux.","Professionnels, chercheurs, étudiants","Excel : les essentiels",["Fonctions avancées : RECHERCHEX, SOMME.SI.ENS, INDEX/EQUIV","Tableaux croisés dynamiques et segments","Power Query : importer et nettoyer des données","Statistiques et utilitaire d'analyse","Tableaux de bord dynamiques"])]]]]},
+ {id:"ia",n:"IA et nouvelles compétences",lg:"IA générative — pour la recherche, l'enseignement et le travail",subs:[
+  ["Pour les chercheurs et doctorants",[
+   ["IA et revue de littérature : chercher, trier, synthétiser","1 à 2 j",P("Mener une revue de littérature plus rapide et plus complète avec l'IA, sans références inventées ni contresens.","Enseignants-chercheurs, doctorants, étudiants de master","Avoir un sujet de recherche ; aucune connaissance technique",["Quel outil pour quelle étape : recherche, tri, lecture, synthèse","Construire sa requête et repérer les articles clés","Trier des centaines de résumés avec des critères explicites","Synthétiser sans inventer : chaque idée reliée à sa source","Vérifier les références et les citations une par une","Atelier : une mini-revue sur votre propre sujet"]),"Nouveau"],
+   ["Faire de la recherche à l'ère de l'IA : usage responsable et intégrité","½ j",P("Savoir ce qui est permis, ce qui est interdit et comment déclarer l'usage de l'IA dans ses travaux.","Doctorants, enseignants-chercheurs, encadrants de thèse","Aucun",["Ce que l'IA peut faire pour un chercheur, et ce qu'elle ne doit jamais remplacer","Chartes des universités et politiques des revues","Déclarer l'usage de l'IA dans un article ou une thèse","Données sensibles, confidentialité et droits d'auteur","Cas concrets : ce qui passe et ce qui ne passe pas"])],
+   ["L'IA pour coder ses analyses en R, Stata et Python","1 j",P("Se servir de l'IA pour écrire, corriger et comprendre son code d'analyse, tout en contrôlant chaque résultat.","Doctorants, enseignants-chercheurs, étudiants de master","Bases de R, Stata ou Python",["Demander un script clair et commenté à l'IA","Comprendre et corriger un message d'erreur","Traduire un code d'un logiciel à l'autre (Stata ↔ R ↔ Python)","Vérifier : recalculer, comparer, repérer les erreurs de méthode","Cas pratique : une régression de panel de A à Z"]),"Nouveau"]]],
+  ["Pour les enseignants",[
+   ["Enseigner et évaluer à l'ère de l'IA","3 à 6 h",P("Intégrer l'IA dans ses cours et repenser ses évaluations pour qu'elles mesurent vraiment les apprentissages.","Enseignants du secondaire et du supérieur, responsables pédagogiques","Aucun",["Ce que les étudiants font déjà avec l'IA","Concevoir une séance où l'IA aide à apprendre","Repenser les devoirs et les examens : ce qui reste fiable","Règles claires pour la classe et cadre réglementaire","Atelier : adapter une de vos évaluations"])]]],
+  ["Pour les lycéens et étudiants",[
+   ["Apprendre avec l'IA sans se faire piéger","½ j",P("Utiliser l'IA intelligemment pour apprendre et réfléchir, et non pour copier, en gardant l'esprit critique.","Lycéens, étudiants, enseignants","Aucun",["Comprendre ce qu'est une IA générative et comment elle « invente » parfois","Bien poser une question : l'IA comme tuteur, pas comme copieur","Vérifier : repérer les erreurs, les fausses sources et les biais","Règles du jeu : plagiat, intégrité, ce que les enseignants attendent","Protéger ses données personnelles","Atelier : réviser, s'entraîner et comprendre un cours avec l'IA"])]]],
+  ["Pour les professionnels",[
+   ["IA générative pour la finance","1 j",P("Utiliser l'IA générative pour gagner du temps sur les tâches financières, sans perdre en fiabilité.","Contrôleurs de gestion, analystes financiers, DAF, comptables, auditeurs","Usage courant d'Excel",["Ce que l'IA sait faire et ne sait pas faire en finance","Rédiger une demande efficace et protéger ses données","Cas pratiques : reporting, écarts budgétaires, notes de synthèse","Vérifier l'IA : recalculer, repérer les erreurs, grille de contrôle"])],
+   ["Maîtrise de l'IA en entreprise : répondre à l'AI Act","½ j",P("Donner aux équipes le niveau de maîtrise de l'IA exigé par l'article 4 de l'AI Act européen, en vigueur depuis février 2025.","Salariés et managers de PME qui utilisent ChatGPT, Copilot ou d'autres outils d'IA","Aucun",["Ce que dit l'article 4 de l'AI Act et qui est concerné","Comment fonctionne une IA générative, ses forces et ses limites","Risques : erreurs, biais, confidentialité, propriété intellectuelle","Bonnes pratiques et règles d'usage pour l'équipe","Attestation de formation pour votre dossier de conformité"]),"Nouveau"]]]
+]}];
+const ALL=[];DOM.forEach(d=>d.subs.forEach(([sn,l])=>l.forEach(f=>ALL.push({t:f[0],d:f[1],x:f[2],nw:f[3],dom:d.n,sub:sn,lg:d.lg,id:d.id}))));
+const GROUPE=["Apprendre avec l'IA sans se faire piéger","Enseigner et évaluer à l'ère de l'IA"];
+const days=d=>/^½|h$/.test(d.trim())?0.5:parseFloat(d);
+const rate=f=>f.id==='xl'?350:(f.id==='ia'&&f.sub==='Pour les professionnels')?650:450;
+const prix=f=>{const n=days(f.d),r=rate(f);const v=n===0.5?r*0.55:r*n*(n>=2?0.95:1);return Math.round(v/10)*10};
+const eur=v=>v.toLocaleString('fr-FR')+'\u00a0€\u00a0HT';
+const fx=t=>ALL.findIndex(f=>f.t===t);
+$('doms').innerHTML=DOM.map((d,i)=>`<div class="dom" id="${d.id}"><h3><i>${i+1}</i>${esc(d.n)}</h3><div class="lgc">${esc(d.lg)}</div>${d.subs.map(([sn,l])=>`<div class="sub">${esc(sn)}</div>${l.map(f=>`<button class="fm" data-i="${fx(f[0])}"><em>${esc(f[0])}${f[3]?` <b class="nw">${esc(f[3])}</b>`:''}</em><span>${esc(f[1])}</span></button>`).join('')}`).join('')}</div>`).join('');
+$('menu').innerHTML=DOM.map(d=>`<a href="#${d.id}">${esc(d.n)}</a>`).join('');
+$('fl').innerHTML=DOM.slice(0,4).map(d=>`<li><a href="#${d.id}">${esc(d.n)}</a></li>`).join('');
+const UNE=["Analyse des données de panel","Analyse qualitative comparative (QCA) avec fsQCA, R ou Stata","Équations structurelles (SEM) avec SmartPLS ou lavaan"];
+$('feat').innerHTML=UNE.map(t=>{const i=fx(t),f=ALL[i];return `<article class="fc"><span class="tag">${esc(f.d)}</span><h3>${esc(f.t)}</h3><p>${esc(f.x.o)}</p><button data-i="${i}">Voir le programme →</button></article>`}).join('');
+const KW=[["formation QCA avec R","QCA"],["formation fsQCA","QCA"],["données de panel Stata","données de panel"],["formation GMM et endogénéité","endogénéité"],["différence de différences","Différence de différences"],["SmartPLS pour doctorants","SmartPLS"],["équations structurelles lavaan","SmartPLS"],["formation Stata","Stata : prise en main"],["formation R pour chercheurs","R et RStudio"],["Python analyse de données","Python pour"],["IA et revue de littérature","revue de littérature"],["Excel avancé","Excel avancé"],["formation AI Act","AI Act"]];
+const fk=k=>ALL.findIndex(f=>f.t.toLowerCase().includes(k.toLowerCase()));
+$('kw').innerHTML='<small>Recherches fréquentes :</small>'+KW.map(([l,k])=>{const i=fk(k);return i<0?'':`<button data-i="${i}">${esc(l)}</button>`}).join('');
+try{const ld=document.createElement('script');ld.type='application/ld+json';ld.textContent=JSON.stringify({"@context":"https://schema.org","@graph":[{"@type":"EducationalOrganization","name":"KataDedom","description":"Formations en analyse de données et méthodes quantitatives pour la recherche","email":"katadedom@gmail.com","telephone":"+33752367925","areaServed":"FR"},...ALL.map(f=>({"@type":"Course","name":f.t,"description":f.x.o,"inLanguage":"fr","provider":{"@type":"Organization","name":"KataDedom"},"offers":{"@type":"Offer","category":"Paid","priceCurrency":"EUR","price":GROUPE.includes(f.t)?600:prix(f)}}))]});document.head.appendChild(ld)}catch(_){}
+const dlg=$('dlg');
+const openF=i=>{const f=ALL[i];if(!f)return;$('dd').textContent=f.dom+' · '+f.sub;$('dt').textContent=f.t;
+ $('dmeta').innerHTML=[...(f.nw?[f.nw]:[]),f.d,'Présentiel ou en ligne','Français ou anglais'].map(x=>`<span>${esc(x)}</span>`).join('');
+ $('dbody').innerHTML=`<h4>Objectif</h4><p>${esc(f.x.o)}</p><h4>Public</h4><p>${esc(f.x.pub)}</p><h4>Prérequis</h4><p>${esc(f.x.pre)}</p><h4>Programme</h4><ul>${f.x.prog.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><h4>Logiciels</h4><p>${esc(f.lg)}</p><h4>Formats possibles</h4><p>En présentiel de préférence (Bordeaux ou dans vos locaux), ou en ligne. Workshop court, formation intensive ou accompagnement personnalisé.</p><h4>Méthode</h4><p>Théorie, cas pratiques et exercices sur données réelles. Supports partagés avec chaque participant. Compréhension garantie : chaque notion est reprise jusqu'à ce qu'elle soit claire. Attestation de fin de formation.</p><h4>Tarif</h4><div class="tarif">${GROUPE.includes(f.t)?`<b>Dès 600\u00a0€\u00a0HT</b> pour un groupe (demi-journée)<br>Établissements scolaires et universités : nous consulter.`:`<b>Dès ${eur(prix(f))}</b> par participant (inter)<br>Intra pour votre équipe : sur devis.<br><b style="color:var(--red);font-size:15px">Masters et doctorants : jusqu'à −50 %</b>`}<br><small>Prise en charge possible par votre laboratoire, école doctorale ou entreprise.</small></div><p style="margin-top:18px"><a class="btn" href="#contact" id="dgo">Demander un devis</a></p>`;
+ $('dgo').addEventListener('click',()=>{dlg.close();const o=[...$('type').options].findIndex(x=>x.text.includes(f.t));$('type').selectedIndex=o>=0?o:3});
+ try{dlg.showModal()}catch(_){dlg.setAttribute('open','')}};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b)openF(+b.dataset.i)});
+$('dx').addEventListener('click',()=>dlg.close());dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+const SE=[["Lycéens et étudiants","Apprendre avec l'IA de façon intelligente, sans se faire piéger."],["Enseignants-chercheurs","Renforcer la méthodologie de vos articles et répondre aux exigences des revues."],["Doctorants","Maîtriser les méthodes de votre thèse, de l'estimation à la publication."],["Étudiants de master","Réussir la partie empirique de votre mémoire de recherche."],["Professionnels","Gagner en efficacité avec Excel et l'IA générative au quotidien."]];
+$('sec').innerHTML=SE.map(s=>`<div><b>${esc(s[0])}</b><p>${esc(s[1])}</p></div>`).join('');
+const opts=[...ALL.map(f=>"Formation : "+f.t),"Workshop court (3 à 6 h)","Accompagnement personnalisé de mon projet de recherche","Autre"];
+$('type').innerHTML=opts.map(o=>`<option>${esc(o)}</option>`).join('');
+const tgA=()=>{const on=$('type').value==='Autre';$('autreL').hidden=!on;if(on)$('autre').focus()};$('type').addEventListener('change',tgA);
+const s=$('pic');
+const pts=Array.from({length:52},(_,i)=>{const x=(i*37%97)/97,n=((i*53%89)/89-.5)*.32;return[x,Math.min(.97,Math.max(.03,.15+.68*x+n))]});
+const draw=()=>{const W=s.clientWidth,H=s.clientHeight,p=24,X=v=>p+v*(W-2*p),Y=v=>H-p-v*(H-2*p),sm=W<420;
+ s.innerHTML=`<defs><radialGradient id="g1"><stop offset="0" stop-color="#7fb6d1" stop-opacity=".45"/><stop offset="1" stop-color="#7fb6d1" stop-opacity=".08"/></radialGradient><radialGradient id="g2"><stop offset="0" stop-color="#ff5a4f" stop-opacity=".4"/><stop offset="1" stop-color="#ff5a4f" stop-opacity=".06"/></radialGradient></defs>
+ ${[.25,.5,.75].map(g=>`<line x1="${p}" x2="${W-p}" y1="${Y(g)}" y2="${Y(g)}" stroke="#ffffff" stroke-opacity=".14"/>`).join('')}
+ <line x1="${p}" x2="${W-p}" y1="${H-p}" y2="${H-p}" stroke="#fff" stroke-opacity=".7" stroke-width="1.5"/><line x1="${p}" x2="${p}" y1="${p}" y2="${H-p}" stroke="#fff" stroke-opacity=".7" stroke-width="1.5"/>
+ <ellipse cx="${X(.58)}" cy="${Y(.6)}" rx="${(W-2*p)*.27}" ry="${(H-2*p)*.31}" fill="url(#g1)" stroke="#7fb6d1" stroke-width="1.5"/>
+ <ellipse cx="${X(.79)}" cy="${Y(.75)}" rx="${(W-2*p)*.2}" ry="${(H-2*p)*.22}" fill="url(#g2)" stroke="#ff5a4f" stroke-width="1.5"/>
+ ${pts.map(([x,y])=>`<circle cx="${X(x)}" cy="${Y(y)}" r="${sm?3.5:4.5}" fill="#fff" fill-opacity=".85"/>`).join('')}
+ <line x1="${X(0)}" y1="${Y(.15)}" x2="${X(1)}" y2="${Y(.83)}" stroke="#ff5a4f" stroke-width="3" stroke-linecap="round"/>`};
+const ro=new ResizeObserver(draw);ro.observe(s);
+const f=$('f'),out=$('out'),txt=$('txt');
+f.addEventListener('submit',e=>{e.preventDefault();const n=f.nom.value.trim(),m=f.mail.value.trim();if(!n||!m){(n?f.mail:f.nom).focus();return}
+ const bes=f.type.value==='Autre'?('Autre : '+(f.autre.value.trim()||'à préciser')):f.type.value;
+ const body=`Bonjour,\n\nBesoin : ${bes}\nFormat : ${f.fmtc.value}\nParticipants : ${f.nb.value.trim()||'à préciser'}\nNom et organisation : ${n}\nCourriel : ${m}\n\n${f.msg.value.trim()}`;txt.textContent=body;out.style.display='block';
+ $('mt').href='mailto:katadedom@gmail.com?subject='+encodeURIComponent('KataDedom – '+bes)+'&body='+encodeURIComponent(body)});
+const fab=$('fab'),fb=$('fabb');fb.addEventListener('click',()=>{const on=fab.classList.toggle('on');fb.setAttribute('aria-expanded',on);$('fabi').innerHTML=on?'<use href="#i-x"/>':'<use href="#i-mail"/>'});
+$('cpm').addEventListener('click',async e=>{const t=e.currentTarget.lastChild;try{await navigator.clipboard.writeText('katadedom@gmail.com');t.textContent='Adresse copiée'}catch(_){t.textContent='katadedom@gmail.com'}});
+$('copy').addEventListener('click',async e=>{try{await navigator.clipboard.writeText(txt.textContent);e.target.textContent='Copié'}catch(_){e.target.textContent='Sélectionnez le texte pour le copier'}});
+}
+</script>
+</body>
+</html>
