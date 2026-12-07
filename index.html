@@ -397,17 +397,43 @@ $('sec').innerHTML=SE.map(s=>`<div><b>${esc(s[0])}</b><p>${esc(s[1])}</p></div>`
 const opts=[...ALL.map(f=>"Formation : "+f.t),"Workshop court (3 à 6 h)","Accompagnement personnalisé de mon projet de recherche","Autre"];
 $('type').innerHTML=opts.map(o=>`<option>${esc(o)}</option>`).join('');
 const tgA=()=>{const on=$('type').value==='Autre';$('autreL').hidden=!on;if(on)$('autre').focus()};$('type').addEventListener('change',tgA);
-const s=$('pic');
-const pts=Array.from({length:52},(_,i)=>{const x=(i*37%97)/97,n=((i*53%89)/89-.5)*.32;return[x,Math.min(.97,Math.max(.03,.15+.68*x+n))]});
-const draw=()=>{const W=s.clientWidth,H=s.clientHeight,p=24,X=v=>p+v*(W-2*p),Y=v=>H-p-v*(H-2*p),sm=W<420;
- s.innerHTML=`<defs><radialGradient id="g1"><stop offset="0" stop-color="#7fb6d1" stop-opacity=".45"/><stop offset="1" stop-color="#7fb6d1" stop-opacity=".08"/></radialGradient><radialGradient id="g2"><stop offset="0" stop-color="#ff5a4f" stop-opacity=".4"/><stop offset="1" stop-color="#ff5a4f" stop-opacity=".06"/></radialGradient></defs>
- ${[.25,.5,.75].map(g=>`<line x1="${p}" x2="${W-p}" y1="${Y(g)}" y2="${Y(g)}" stroke="#ffffff" stroke-opacity=".14"/>`).join('')}
- <line x1="${p}" x2="${W-p}" y1="${H-p}" y2="${H-p}" stroke="#fff" stroke-opacity=".7" stroke-width="1.5"/><line x1="${p}" x2="${p}" y1="${p}" y2="${H-p}" stroke="#fff" stroke-opacity=".7" stroke-width="1.5"/>
- <ellipse cx="${X(.58)}" cy="${Y(.6)}" rx="${(W-2*p)*.27}" ry="${(H-2*p)*.31}" fill="url(#g1)" stroke="#7fb6d1" stroke-width="1.5"/>
- <ellipse cx="${X(.79)}" cy="${Y(.75)}" rx="${(W-2*p)*.2}" ry="${(H-2*p)*.22}" fill="url(#g2)" stroke="#ff5a4f" stroke-width="1.5"/>
- ${pts.map(([x,y])=>`<circle cx="${X(x)}" cy="${Y(y)}" r="${sm?3.5:4.5}" fill="#fff" fill-opacity=".85"/>`).join('')}
- <line x1="${X(0)}" y1="${Y(.15)}" x2="${X(1)}" y2="${Y(.83)}" stroke="#ff5a4f" stroke-width="3" stroke-linecap="round"/>`};
-const ro=new ResizeObserver(draw);ro.observe(s);
+const s=$('pic'),NS='http://www.w3.org/2000/svg';
+const mk=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e};
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// points : position de base (x,y entre 0 et 1), phase et amplitude d'oscillation
+let pts=Array.from({length:52},(_,i)=>{const x=(i*37%97)/97,n=((i*53%89)/89-.5)*.32;return{bx:x,by:Math.min(.97,Math.max(.03,.15+.68*x+n)),ph:i*1.7,am:.012+(i%5)*.004,x:0,y:0,dx:0,dy:0,born:0}});
+let W=0,H=0,pd=24,mouse=null,G={};
+const X=v=>pd+v*(W-2*pd),Y=v=>H-pd-v*(H-2*pd),iX=px=>(px-pd)/(W-2*pd),iY=py=>(H-pd-py)/(H-2*pd);
+const build=()=>{W=s.clientWidth;H=s.clientHeight;if(!W||!H)return;s.setAttribute('viewBox',`0 0 ${W} ${H}`);s.innerHTML=`<defs><radialGradient id="g1"><stop offset="0" stop-color="#7fb6d1" stop-opacity=".45"/><stop offset="1" stop-color="#7fb6d1" stop-opacity=".08"/></radialGradient><radialGradient id="g2"><stop offset="0" stop-color="#ff5a4f" stop-opacity=".4"/><stop offset="1" stop-color="#ff5a4f" stop-opacity=".06"/></radialGradient></defs>`+
+ [.25,.5,.75].map(g=>`<line x1="${pd}" x2="${W-pd}" y1="${Y(g)}" y2="${Y(g)}" stroke="#fff" stroke-opacity=".14"/>`).join('')+
+ `<line x1="${pd}" x2="${W-pd}" y1="${H-pd}" y2="${H-pd}" stroke="#fff" stroke-opacity=".7" stroke-width="1.5"/><line x1="${pd}" x2="${pd}" y1="${pd}" y2="${H-pd}" stroke="#fff" stroke-opacity=".7" stroke-width="1.5"/>`;
+ G.e1=s.appendChild(mk('ellipse',{fill:'url(#g1)',stroke:'#7fb6d1','stroke-width':1.5}));
+ G.e2=s.appendChild(mk('ellipse',{fill:'url(#g2)',stroke:'#ff5a4f','stroke-width':1.5}));
+ G.gp=s.appendChild(mk('g',{}));G.c=pts.map(()=>G.gp.appendChild(mk('circle',{fill:'#fff','fill-opacity':.85})));
+ G.ln=s.appendChild(mk('line',{stroke:'#ff5a4f','stroke-width':3,'stroke-linecap':'round'}));
+ G.lb=s.appendChild(mk('text',{fill:'#fff','fill-opacity':.8,'font-size':12,'font-family':'Inter,sans-serif'}));
+ G.hint=s.appendChild(mk('text',{x:pd+8,y:pd+14,fill:'#fff','fill-opacity':.55,'font-size':12,'font-family':'Inter,sans-serif'}));G.hint.textContent='Cliquez pour ajouter un point';
+ frame(performance.now(),true)};
+const frame=(t,once)=>{if(!W){if(!once&&!RM)requestAnimationFrame(frame);return}const r=W<420?3.5:4.5,k=t/1000;
+ pts.forEach((p,i)=>{let x=p.bx+(RM?0:Math.sin(k*.7+p.ph)*p.am),y=p.by+(RM?0:Math.cos(k*.9+p.ph*1.3)*p.am);
+  if(mouse){const ddx=x-mouse.x,ddy=y-mouse.y,d=Math.hypot(ddx*1.3,ddy);if(d<.16){const f=(.16-d)/.16*.08;p.dx+=ddx/(d||1)*f;p.dy+=ddy/(d||1)*f}}
+  p.dx*=.9;p.dy*=.9;p.x=Math.min(.99,Math.max(.01,x+p.dx));p.y=Math.min(.99,Math.max(.01,y+p.dy));
+  const c=G.c[i];if(!c)return;const g=p.born?Math.min(1,(t-p.born)/400):1;c.setAttribute('cx',X(p.x));c.setAttribute('cy',Y(p.y));c.setAttribute('r',r*(p.born?1+1.2*(1-g):1));c.setAttribute('fill',p.born&&g<1?'#ff5a4f':'#fff')});
+ // droite des moindres carrés recalculée en direct
+ const n=pts.length,mx=pts.reduce((a,p)=>a+p.x,0)/n,my=pts.reduce((a,p)=>a+p.y,0)/n;let sxy=0,sxx=0,syy=0;pts.forEach(p=>{sxy+=(p.x-mx)*(p.y-my);sxx+=(p.x-mx)**2;syy+=(p.y-my)**2});
+ const b=sxx?sxy/sxx:0,a0=my-b*mx,r2=sxx&&syy?(sxy*sxy)/(sxx*syy):0;
+ G.ln.setAttribute('x1',X(0));G.ln.setAttribute('y1',Y(a0));G.ln.setAttribute('x2',X(1));G.ln.setAttribute('y2',Y(a0+b));
+ G.lb.setAttribute('x',W-pd-118);G.lb.setAttribute('y',pd+14);G.lb.textContent=`n = ${n} · R² = ${r2.toFixed(2)}`;
+ const br=RM?1:1+Math.sin(k*1.2)*.04,br2=RM?1:1+Math.cos(k*1.05)*.05;
+ G.e1.setAttribute('cx',X(.58));G.e1.setAttribute('cy',Y(.6));G.e1.setAttribute('rx',(W-2*pd)*.27*br);G.e1.setAttribute('ry',(H-2*pd)*.31*br);
+ G.e2.setAttribute('cx',X(.79+(RM?0:Math.sin(k*.5)*.015)));G.e2.setAttribute('cy',Y(.75));G.e2.setAttribute('rx',(W-2*pd)*.2*br2);G.e2.setAttribute('ry',(H-2*pd)*.22*br2);
+ if(!once&&!RM)requestAnimationFrame(frame)};
+const pos=e=>{const b=s.getBoundingClientRect();return{x:iX((e.clientX-b.left)*W/b.width),y:iY((e.clientY-b.top)*H/b.height)}};
+s.addEventListener('pointermove',e=>{mouse=pos(e)});s.addEventListener('pointerleave',()=>{mouse=null});
+s.addEventListener('click',e=>{const q=pos(e);if(q.x<0||q.x>1||q.y<0||q.y>1)return;if(pts.length>=90){pts.splice(52,1);G.gp.children[52]&&G.gp.children[52].remove()}pts.push({bx:q.x,by:q.y,ph:Math.random()*6,am:.01,x:q.x,y:q.y,dx:0,dy:0,born:performance.now()});
+ const c=mk('circle',{fill:'#ff5a4f','fill-opacity':.9});G.gp.appendChild(c);G.c=[...G.gp.children];if(G.hint)G.hint.textContent='';if(RM)frame(performance.now(),true)});
+s.style.cursor='crosshair';
+const ro=new ResizeObserver(build);ro.observe(s);if(!RM)requestAnimationFrame(frame);
 const f=$('f'),out=$('out'),txt=$('txt');
 f.addEventListener('submit',e=>{e.preventDefault();const n=f.nom.value.trim(),m=f.mail.value.trim();if(!n||!m){(n?f.mail:f.nom).focus();return}
  const bes=f.type.value==='Autre'?('Autre : '+(f.autre.value.trim()||'à préciser')):f.type.value;
