@@ -252,6 +252,7 @@ dialog::backdrop{background:#0009}
 form{display:grid;gap:14px}label{font-size:14px;font-weight:600;display:grid;gap:6px}
 input,select,textarea{font:16px Inter,sans-serif;padding:11px 12px;border:1.5px solid var(--rule);border-radius:4px;background:var(--bg);color:var(--ink);width:100%}
 textarea{min-height:120px;resize:vertical}.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}#ok{display:none;border:1.5px solid #2e8b57;background:#2e8b5714;border-radius:6px;padding:16px}
 #out{display:none;border:1.5px solid var(--sl);border-radius:6px;padding:16px}#out pre{white-space:pre-wrap;font:14px/1.5 Inter,sans-serif;margin:8px 0 12px}
 @media(max-width:800px){.ct,.row2{grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -277,8 +278,10 @@ textarea{min-height:120px;resize:vertical}.row2{display:grid;grid-template-colum
       <label for="fmtc">Format souhaité<select id="fmtc"><option>Présentiel (chez nous)</option><option>En ligne</option><option>À définir</option></select></label>
     </div>
     <label for="msg">Votre message<textarea id="msg" placeholder="Public, dates souhaitées, données disponibles…"></textarea></label>
-    <button class="btn" type="submit">Préparer ma demande</button>
-    <div id="out" role="status"><b>Votre demande est prête.</b> Copiez-la et envoyez-la à katadedom@gmail.com.<pre id="txt"></pre><button class="btn" type="button" id="copy">Copier le texte</button> <a class="btn ghost" id="mt" href="#">Ouvrir ma messagerie</a></div>
+    <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button class="btn" type="submit" id="sb">Envoyer ma demande</button>
+    <div id="ok" role="status"><b>Merci, votre demande est bien envoyée.</b> Nous vous répondons rapidement à l'adresse indiquée.</div>
+    <div id="out" role="status"><b>L'envoi automatique n'a pas fonctionné.</b> Copiez votre demande et envoyez-la à katadedom@gmail.com.<pre id="txt"></pre><button class="btn" type="button" id="copy">Copier le texte</button> <a class="btn ghost" id="mt" href="#">Ouvrir ma messagerie</a></div>
   </form>
 </div></section>
 
@@ -393,8 +396,12 @@ const ro=new ResizeObserver(draw);ro.observe(s);
 const f=$('f'),out=$('out'),txt=$('txt');
 f.addEventListener('submit',e=>{e.preventDefault();const n=f.nom.value.trim(),m=f.mail.value.trim();if(!n||!m){(n?f.mail:f.nom).focus();return}
  const bes=f.type.value==='Autre'?('Autre : '+(f.autre.value.trim()||'à préciser')):f.type.value;
- const body=`Bonjour,\n\nBesoin : ${bes}\nFormat : ${f.fmtc.value}\nParticipants : ${f.nb.value.trim()||'à préciser'}\nNom et organisation : ${n}\nCourriel : ${m}\n\n${f.msg.value.trim()}`;txt.textContent=body;out.style.display='block';
- $('mt').href='mailto:katadedom@gmail.com?subject='+encodeURIComponent('KataDedom – '+bes)+'&body='+encodeURIComponent(body)});
+ const body=`Bonjour,\n\nBesoin : ${bes}\nFormat : ${f.fmtc.value}\nParticipants : ${f.nb.value.trim()||'à préciser'}\nNom et organisation : ${n}\nCourriel : ${m}\n\n${f.msg.value.trim()}`;txt.textContent=body;$('mt').href='mailto:katadedom@gmail.com?subject='+encodeURIComponent('KataDedom – '+bes)+'&body='+encodeURIComponent(body);
+ if(f.botcheck.checked)return;
+ const sb=$('sb');sb.disabled=true;sb.textContent='Envoi en cours…';out.style.display='none';$('ok').style.display='none';
+ const fail=()=>{out.style.display='block';sb.disabled=false;sb.textContent='Envoyer ma demande'};
+ fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:'b80266a9-c83d-4bf0-a5e1-a82dc868d43f',subject:'KataDedom – '+bes,from_name:'Site KataDedom',name:n,email:m,replyto:m,besoin:bes,format:f.fmtc.value,participants:f.nb.value.trim()||'à préciser',message:f.msg.value.trim()||'(aucun message)'})})
+  .then(r=>r.json()).then(j=>{if(j&&j.success){$('ok').style.display='block';sb.textContent='Demande envoyée ✓';f.msg.value=''}else fail()}).catch(fail)});
 const fab=$('fab'),fb=$('fabb');fb.addEventListener('click',()=>{const on=fab.classList.toggle('on');fb.setAttribute('aria-expanded',on);$('fabi').innerHTML=on?'<use href="#i-x"/>':'<use href="#i-mail"/>'});
 $('cpm').addEventListener('click',async e=>{const t=e.currentTarget.lastChild;try{await navigator.clipboard.writeText('katadedom@gmail.com');t.textContent='Adresse copiée'}catch(_){t.textContent='katadedom@gmail.com'}});
 $('copy').addEventListener('click',async e=>{try{await navigator.clipboard.writeText(txt.textContent);e.target.textContent='Copié'}catch(_){e.target.textContent='Sélectionnez le texte pour le copier'}});
